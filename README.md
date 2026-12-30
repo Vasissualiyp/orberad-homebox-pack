@@ -1,5 +1,7 @@
 # orberad-homebox-pack
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad) that packs things into
 [Homebox](https://homebox.software) by photo.
 
