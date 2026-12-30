@@ -22,7 +22,7 @@ def web(fake, vision, text):
 def test_state_places_tags(web):
     state = web.ok("/state")
     assert state["v"] == 1 and state["homebox"] == {"configured": True, "text": ""}
-    here = "the computer that runs agentctl"
+    here = "the computer that runs Orberad"
     assert state["models"]["vision"] == {
         "on": True,
         "provider": "custom",

@@ -6,7 +6,7 @@ import os
 
 import pytest
 
-from actl_homebox_pack import config, providers
+from orberad_homebox_pack import config, providers
 
 
 def load(side="vision", **settings):

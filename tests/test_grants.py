@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_homebox_pack import grants
-from actl_homebox_pack.limits import GRANT_S, GRANTS_KEPT, PackError
+from orberad_homebox_pack import grants
+from orberad_homebox_pack.limits import GRANT_S, GRANTS_KEPT, PackError
 
 BID, DIGEST = "pk-0000000a", "a" * 64
 

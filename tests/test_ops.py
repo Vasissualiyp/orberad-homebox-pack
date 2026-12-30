@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_homebox_pack import batches, ops, store
-from actl_homebox_pack.limits import QTY_MAX, PackError
+from orberad_homebox_pack import batches, ops, store
+from orberad_homebox_pack.limits import QTY_MAX, PackError
 from world import (
     TAG_CABLES,
     TAG_FELT,

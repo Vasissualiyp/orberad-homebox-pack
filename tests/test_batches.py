@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from actl_homebox_pack import batches, ops, store
-from actl_homebox_pack.limits import BID_RE, MAX_OPEN, PackError
+from orberad_homebox_pack import batches, ops, store
+from orberad_homebox_pack.limits import BID_RE, MAX_OPEN, PackError
 from world import LOFT, MEETING, TRUNK_7, TRUNK_8, add_photo, make_batch, name_item, target, uid
 
 

@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStateCache, sendTo, whereParts } from '../../src/actl_homebox_pack/static/where.js';
+import {
+  createStateCache,
+  sendTo,
+  whereParts,
+} from '../../src/orberad_homebox_pack/static/where.js';
 
-const here = { on: true, destination: 'the computer that runs agentctl', where: 'here' };
+const here = { on: true, destination: 'the computer that runs Orberad', where: 'here' };
 const outside = { on: true, destination: 'OpenAI (api.openai.com)', where: 'outside' };
 
 test('the line says what is sent and where to', () => {
@@ -12,11 +16,11 @@ test('the line says what is sent and where to', () => {
   );
   assert.equal(
     whereParts('describe', here).join(''),
-    'Sends this photo and your tag names to the computer that runs agentctl.',
+    'Sends this photo and your tag names to the computer that runs Orberad.',
   );
   assert.equal(
     whereParts('fill', here).join(''),
-    'Sends this note, the place and your tag names to the computer that runs agentctl.',
+    'Sends this note, the place and your tag names to the computer that runs Orberad.',
   );
   assert.ok(whereParts('auto', outside).join('').startsWith('First photos are sent by themselves'));
   assert.equal(whereParts('describe', { on: false }), null);

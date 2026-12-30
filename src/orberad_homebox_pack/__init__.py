@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CliCommand,
     Policy,
@@ -18,7 +18,7 @@ from agentctl_core.kernel.contrib import (
     SseEvent,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
 __version__ = "0.1.0"
 
@@ -61,11 +61,11 @@ POSTS = (
 
 def _routes(add) -> None:
     for path, handler, doc in READS:
-        target = lazy(f"actl_homebox_pack.routes:{handler}")
+        target = lazy(f"orberad_homebox_pack.routes:{handler}")
         policy = Policy(role="owner", rate="homebox-pack-read", own_rate=True)
         add("core.routes", Route("GET", f"{BASE}/{path}", target, policy, doc))
     for path, handler, module, rate, human, audit, doc in POSTS:
-        target = lazy(f"actl_homebox_pack.{module}:{handler}")
+        target = lazy(f"orberad_homebox_pack.{module}:{handler}")
         policy = Policy(
             role="owner",
             human=human,
@@ -79,7 +79,7 @@ def _routes(add) -> None:
 
 
 def _workers(add, ctx) -> None:
-    from actl_homebox_pack import batches, jobs
+    from orberad_homebox_pack import batches, jobs
 
     add(
         "core.workers",
@@ -97,9 +97,9 @@ class Plugin:
     id = owner = "homebox-pack"
 
     def register(self, api) -> None:
-        from actl_homebox_pack import ctx as context
-        from actl_homebox_pack import schema
-        from actl_homebox_pack.service import PackClient
+        from orberad_homebox_pack import ctx as context
+        from orberad_homebox_pack import schema
+        from orberad_homebox_pack.service import PackClient
 
         ctx = context.build(api)
         api.services.provide("homebox-pack.client", PackClient(ctx), version="1.0")
@@ -117,7 +117,7 @@ class Plugin:
             CliCommand(
                 "homebox-pack",
                 "photo batches for Homebox: look and dry run",
-                "actl_homebox_pack.cli:Command",
+                "orberad_homebox_pack.cli:Command",
                 inside_agent="allow",
             ),
         )

@@ -5,13 +5,13 @@ from __future__ import annotations
 import copy
 import threading
 
-from agentctl_core.kernel import redact
+from orberad.kernel import redact
 
-from actl_homebox_pack.batches import view
-from actl_homebox_pack.hbwrite import Writer
-from actl_homebox_pack.limits import PackError
-from actl_homebox_pack.planning import _collect_new_tags, plan_of
-from actl_homebox_pack.store import (
+from orberad_homebox_pack.batches import view
+from orberad_homebox_pack.hbwrite import Writer
+from orberad_homebox_pack.limits import PackError
+from orberad_homebox_pack.planning import _collect_new_tags, plan_of
+from orberad_homebox_pack.store import (
     _check_commit_state,
     _find_item,
     _load_unlocked,
@@ -98,7 +98,7 @@ def _create_new_tags(writer: Writer, names: list) -> tuple[dict, dict]:
 
 
 def _write_batch(ctx, bid: str, writer: Writer) -> None:
-    from actl_homebox_pack.writeitem import _process_item
+    from orberad_homebox_pack.writeitem import _process_item
 
     b = load(ctx, bid)
     if b.get("state") != "writing":

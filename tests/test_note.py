@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from actl_homebox_pack import store
-from actl_homebox_pack.limits import RAMBLE_MAX, PackError
+from orberad_homebox_pack import store
+from orberad_homebox_pack.limits import RAMBLE_MAX, PackError
 from world import edit, make_batch, rev
 
 

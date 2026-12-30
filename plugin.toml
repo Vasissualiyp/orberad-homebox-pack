@@ -32,4 +32,4 @@ files = [
 programs = []
 
 [entry]
-python = "actl_homebox_pack:contributor"
+python = "orberad_homebox_pack:contributor"

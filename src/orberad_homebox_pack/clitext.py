@@ -3,7 +3,7 @@ freed of control characters before it reaches a terminal."""
 
 from __future__ import annotations
 
-from actl_homebox_pack.limits import CTRL_RE
+from orberad_homebox_pack.limits import CTRL_RE
 
 OPEN_THE_PAGE = "To write this, open the page Pack and confirm it there."
 

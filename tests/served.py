@@ -1,4 +1,4 @@
-"""A real `actl web serve` with the plugins homebox and homebox-pack over the fake Homebox."""
+"""A real `orberad web serve` with the plugins homebox and homebox-pack over the fake Homebox."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import json
 import os
 from pathlib import Path
 
-from agentctl_core.testing import plugins
-from agentctl_core.testing.web import ServerProcess, pair
+from orberad.testing import plugins
+from orberad.testing.web import ServerProcess, pair
 
 import drawn
 from conftest import HOMEBOX, ROOT, need_homebox
@@ -129,6 +129,6 @@ def served(
     fake, pack: dict | None = None, *, homebox: bool = True, home=None, trees=(), sections=None
 ):
     home = home or make_home(fake, pack, homebox, trees, sections)
-    env = {"ACTL_HOME": str(home), "PATH": os.environ["PATH"]}
+    env = {"ORBERAD_HOME": str(home), "PATH": os.environ["PATH"]}
     with ServerProcess(env=env) as server:
         yield Served(server, home)

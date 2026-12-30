@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from actl_homebox_pack import prompts
+from orberad_homebox_pack import prompts
 
 
 def test_build_messages_system_constant_and_data_caps():

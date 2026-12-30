@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from actl_homebox_pack import ledger, planning, store, undo, writeitem
-from actl_homebox_pack.writing import change_item
+from orberad_homebox_pack import ledger, planning, store, undo, writeitem
+from orberad_homebox_pack.writing import change_item
 from world import named_batch, write
 
 
@@ -98,7 +98,7 @@ def test_resolve_new_makes_it(ctx, hb):
 
 
 def test_too_many_items_to_look_at_makes_it_unsure(ctx, hb, monkeypatch):
-    from actl_homebox_pack import hbwrite
+    from orberad_homebox_pack import hbwrite
 
     monkeypatch.setattr(hbwrite, "PAGE_SIZE", 1)
     monkeypatch.setattr(hbwrite, "PAGES_MAX", 1)

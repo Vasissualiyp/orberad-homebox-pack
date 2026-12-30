@@ -9,8 +9,8 @@ from __future__ import annotations
 import re
 import secrets
 
-from actl_homebox_pack import pictures
-from actl_homebox_pack.limits import (
+from orberad_homebox_pack import pictures
+from orberad_homebox_pack.limits import (
     CTRL_RE,
     DESC_MAX,
     NAME_MAX,

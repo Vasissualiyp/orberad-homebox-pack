@@ -1,10 +1,10 @@
 """Every screen at both widths, light and dark: nothing is wider than the window, nothing that is
-pressed is small, and pictures are kept when `ACTL_SHOTS` names a directory."""
+pressed is small, and pictures are kept when `ORBERAD_SHOTS` names a directory."""
 
 from __future__ import annotations
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 
 import drawn

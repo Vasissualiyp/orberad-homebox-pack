@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pastBatches, UNDO_S } from '../../src/actl_homebox_pack/static/past.js';
-import { shownFacts } from '../../src/actl_homebox_pack/static/review.js';
+import { pastBatches, UNDO_S } from '../../src/orberad_homebox_pack/static/past.js';
+import { shownFacts } from '../../src/orberad_homebox_pack/static/review.js';
 
 test('batches of the ledger that are gone but can still be undone, newest first', () => {
   const now = 2_000_000_000;

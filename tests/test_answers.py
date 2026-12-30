@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from actl_homebox_pack.answers import DESC_MAX, NOTES_MAX
-from actl_homebox_pack.answers import parse_answer as pa
+from orberad_homebox_pack.answers import DESC_MAX, NOTES_MAX
+from orberad_homebox_pack.answers import parse_answer as pa
 
 
 def test_parse_answer_table():

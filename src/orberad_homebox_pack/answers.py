@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import re
 
-from actl_homebox_pack.prompts import TAGS_IN_MAX, _clean, _clean_collapse
+from orberad_homebox_pack.prompts import TAGS_IN_MAX, _clean, _clean_collapse
 
 ANSWER_MAX = 64 * 1024
 NAME_MAX = 100

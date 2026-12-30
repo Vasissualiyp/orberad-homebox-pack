@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CANNOT_READ, encodeFile } from '../../src/actl_homebox_pack/static/encode.js';
-import { LIM } from '../../src/actl_homebox_pack/static/packlogic.js';
+import { CANNOT_READ, encodeFile } from '../../src/orberad_homebox_pack/static/encode.js';
+import { LIM } from '../../src/orberad_homebox_pack/static/packlogic.js';
 
 /** A canvas that makes "JPEGs" whose size depends on its area and the quality. */
 function env({ width = 3200, height = 2400, bytesPerPixel = 1, create } = {}) {

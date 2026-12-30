@@ -8,10 +8,10 @@ import logging
 import pytest
 
 import drawn
-from actl_homebox_pack import models
-from actl_homebox_pack.config import Endpoint, ModelConfig
-from actl_homebox_pack.prompts import SCHEMA, VISION_SCHEMA
-from actl_homebox_pack.providers import OPTIONS
+from orberad_homebox_pack import models
+from orberad_homebox_pack.config import Endpoint, ModelConfig
+from orberad_homebox_pack.prompts import SCHEMA, VISION_SCHEMA
+from orberad_homebox_pack.providers import OPTIONS
 
 
 @pytest.fixture

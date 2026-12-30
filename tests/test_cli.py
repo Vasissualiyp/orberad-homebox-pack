@@ -1,4 +1,4 @@
-"""`actl homebox-pack`: it looks and it makes dry runs."""
+"""`orberad homebox-pack`: it looks and it makes dry runs."""
 
 from __future__ import annotations
 
@@ -9,10 +9,10 @@ import types
 
 import pytest
 
-from actl_homebox_pack import store
-from actl_homebox_pack.cli import Command
-from actl_homebox_pack.service import PackClient
 from fake_homebox import LOC, TAG
+from orberad_homebox_pack import store
+from orberad_homebox_pack.cli import Command
+from orberad_homebox_pack.service import PackClient
 from world import edit, named_batch, write
 
 
@@ -22,7 +22,7 @@ def run(ctx, hb, capsys):
     client = PackClient(ctx)
 
     def run(*argv, as_json: bool = False):
-        parser = argparse.ArgumentParser(prog="actl homebox-pack")
+        parser = argparse.ArgumentParser(prog="orberad homebox-pack")
         Command.configure(parser)
         args = parser.parse_args(list(argv))
         args.json = as_json

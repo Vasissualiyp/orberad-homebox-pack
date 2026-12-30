@@ -1,4 +1,4 @@
-"""`actl homebox-pack`: look at batches and at what a write or an undo would do.
+"""`orberad homebox-pack`: look at batches and at what a write or an undo would do.
 
 No subcommand adds, edits, sends or writes: a command line cannot prove that a person types.
 `gc` does only what the server does by itself every hour.
@@ -10,12 +10,12 @@ import argparse
 import sys
 from typing import Any, TextIO
 
-from agentctl_core.cli import output
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import ActlError
+from orberad.cli import output
+from orberad.kernel import redact
+from orberad.kernel.errors import OrberadError
 
-from actl_homebox_pack import batches, clitext
-from actl_homebox_pack.limits import BID_RE, KEY_RE, PackError, bad
+from orberad_homebox_pack import batches, clitext
+from orberad_homebox_pack.limits import BID_RE, KEY_RE, PackError, bad
 
 
 class Command:
@@ -42,7 +42,7 @@ class Command:
         except PackError as err:
             output.error_line(sys.stderr, str(err), err.code, as_json=args.json)
             return output.EXIT_NOT_FOUND if err.status == 404 else output.EXIT_ERROR
-        except ActlError as err:
+        except OrberadError as err:
             message = redact.text(str(err))[:200]
             code = getattr(err, "code", "error")
             output.error_line(sys.stderr, message, code, as_json=args.json)

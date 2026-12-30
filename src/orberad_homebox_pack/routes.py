@@ -7,12 +7,12 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.web.http import HttpError, Request, Response
+from orberad.kernel import redact
+from orberad.kernel.errors import OrberadError
+from orberad.web.http import HttpError, Request, Response
 
-from actl_homebox_pack import jobs, jobs_text, service
-from actl_homebox_pack.limits import BID_RE, KEY_RE, PID_RE, PackError, bad
+from orberad_homebox_pack import jobs, jobs_text, service
+from orberad_homebox_pack.limits import BID_RE, KEY_RE, PID_RE, PackError, bad
 
 IMAGE_B64_MAX = 2_100_000
 THUMB_B64_MAX = 90_000
@@ -31,7 +31,7 @@ def _handler(fn: Callable[[Request], Any]) -> Callable[[Request], Any]:
             error.extra = dict(err.extra)
         except HttpError:
             raise
-        except ActlError as err:
+        except OrberadError as err:
             message = redact.text(str(err))[:ERROR_MAX]
             error = HttpError(getattr(err, "status", 502), getattr(err, "code", "error"), message)
         raise error from None

@@ -7,18 +7,18 @@ import datetime
 import json
 import threading
 
-from actl_homebox_pack import models
-from actl_homebox_pack.batches import view
-from actl_homebox_pack.hbwrite import Writer
-from actl_homebox_pack.limits import (
+from orberad_homebox_pack import models
+from orberad_homebox_pack.batches import view
+from orberad_homebox_pack.hbwrite import Writer
+from orberad_homebox_pack.limits import (
     AI_FAIL_STOP,
     CLASSIFY_QUEUE,
     DESCRIBE_QUEUE,
     PackError,
     bad,
 )
-from actl_homebox_pack.merge import _item_ramble, _vision_of, apply_ai
-from actl_homebox_pack.store import (
+from orberad_homebox_pack.merge import _item_ramble, _vision_of, apply_ai
+from orberad_homebox_pack.store import (
     _atomic_write,
     _check_open,
     _find_item,
@@ -78,7 +78,7 @@ class Queue:
 
 
 def make_queues(ctx) -> None:
-    from actl_homebox_pack.jobs_text import _classify_job
+    from orberad_homebox_pack.jobs_text import _classify_job
 
     ctx.vision_queue = Queue(DESCRIBE_QUEUE, "describe queue full", _describe_job)
     ctx.text_queue = Queue(CLASSIFY_QUEUE, "classify queue full", _classify_job)
@@ -303,7 +303,7 @@ def _describe_job(ctx, job: dict) -> None:
         _ai_failed(ctx, bid, key, pid, "describe failed")
         return
     if _keep_description(ctx, bid, key, pid, res, bool(job.get("force")), tags):
-        from actl_homebox_pack.jobs_text import classify_item
+        from orberad_homebox_pack.jobs_text import classify_item
 
         try:
             classify_item(ctx, bid, key)

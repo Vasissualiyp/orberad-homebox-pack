@@ -6,7 +6,7 @@ import copy
 import json
 from pathlib import Path
 
-from actl_homebox_pack.store import _atomic_write, _locked
+from orberad_homebox_pack.store import _atomic_write, _locked
 
 
 def _ledger_path(ctx) -> Path:

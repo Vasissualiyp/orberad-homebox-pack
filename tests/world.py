@@ -7,14 +7,14 @@ import threading
 import time
 from pathlib import Path
 
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
 
 import drawn
-from actl_homebox_pack import batches, photos, planning, store, writing
-from actl_homebox_pack.ctx import Ctx
-from actl_homebox_pack.hbwrite import Writer
 from fake_homebox import LOC, TAG, uid
+from orberad_homebox_pack import batches, photos, planning, store, writing
+from orberad_homebox_pack.ctx import Ctx
+from orberad_homebox_pack.hbwrite import Writer
 
 START = 1_898_600_000.0  # a morning in March 2030
 OFFICE, LOFT, TRUNK_7, TRUNK_8, RAIL, MEETING = LOC.values()
@@ -36,7 +36,7 @@ def make_ctx(base: Path) -> Ctx:
     return Ctx(
         root=state / "homebox-pack",
         clock=FakeClock(START),
-        log=logging.getLogger("actl.homebox-pack"),
+        log=logging.getLogger("orberad.homebox-pack"),
         store=lambda name: JsonStore(state / f"{name}.json"),
     )
 
@@ -63,7 +63,7 @@ def rev(ctx, bid: str) -> int:
 
 def edit(ctx, bid: str, **op) -> dict:
     """One op at the current revision."""
-    from actl_homebox_pack import ops
+    from orberad_homebox_pack import ops
 
     now = rev(ctx, bid)
     return ops.apply(ctx, bid, {"expect_rev": now, **op}, now)

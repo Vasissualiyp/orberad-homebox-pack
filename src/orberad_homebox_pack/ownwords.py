@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import re
 
-from actl_homebox_pack.answers import DESC_MAX, QTY_MAX, _cut_words
-from actl_homebox_pack.prompts import _clean
+from orberad_homebox_pack.answers import DESC_MAX, QTY_MAX, _cut_words
+from orberad_homebox_pack.prompts import _clean
 
 _LEADINS = sorted(
     (

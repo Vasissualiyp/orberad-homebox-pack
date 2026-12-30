@@ -16,7 +16,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from actl_homebox_pack import providers
+from orberad_homebox_pack import providers
 
 MAX_KEY_BYTES = 4096
 TIMEOUT_S = 60.0

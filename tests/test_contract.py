@@ -6,7 +6,7 @@ import os
 import threading
 from pathlib import Path
 
-from agentctl_core.testing import plugins
+from orberad.testing import plugins
 
 from conftest import HOMEBOX, ROOT, need_homebox
 
@@ -18,11 +18,11 @@ def status(trees) -> tuple:
 
 def test_the_plugin_check_has_no_errors():
     need_homebox()
-    from agentctl_core.kernel import config
-    from agentctl_core.kernel.paths import Paths
-    from agentctl_core.plugins import lint
+    from orberad.kernel import config
+    from orberad.kernel.paths import Paths
+    from orberad.plugins import lint
 
-    plugins.home_with(HOMEBOX, Path(os.environ["ACTL_HOME"]))  # the check's trial boot needs it
+    plugins.home_with(HOMEBOX, Path(os.environ["ORBERAD_HOME"]))  # the check's trial boot needs it
     paths = Paths.from_env()
     found = lint.check(paths, config.load(paths), str(ROOT))
     assert [p["text"] for p in found["problems"] if p["level"] == "error"] == []
@@ -34,7 +34,7 @@ def test_boots_with_homebox_and_without_voice():
 
 
 def test_without_homebox_it_is_skipped_with_the_reason():
-    from agentctl_core.plugins import loader
+    from orberad.plugins import loader
 
     booted = plugins.boot_with(ROOT)
     assert booted.services.get("homebox-pack.client") is None

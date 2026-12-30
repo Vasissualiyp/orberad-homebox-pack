@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from actl_homebox_pack import providers
-from actl_homebox_pack.config import Endpoint, ModelConfig
-from actl_homebox_pack.schema import server_schema
-from actl_homebox_pack.service import _dest
+from orberad_homebox_pack import providers
+from orberad_homebox_pack.config import Endpoint, ModelConfig
+from orberad_homebox_pack.schema import server_schema
+from orberad_homebox_pack.service import _dest
 
 
 @pytest.mark.parametrize(
@@ -54,7 +54,7 @@ def test_the_settings_page_says_where_things_go():
     assert words({}, "text").startswith("No text model: nothing is sent.")
     local = {"vision_provider": "ollama", "vision_url": "http://127.0.0.1:11434"}
     assert words(local, "vision").startswith(
-        "Photos and your tag names stay on the computer that runs agentctl."
+        "Photos and your tag names stay on the computer that runs Orberad."
     )
     assert words({"text_provider": "mistral"}, "text").startswith(
         "Notes, places and your tag names go to Mistral (api.mistral.ai)."

@@ -5,14 +5,14 @@ from __future__ import annotations
 import os
 import signal
 
-from agentctl_core.testing.web import ServerProcess
+from orberad.testing.web import ServerProcess
 
 from served import Served, make_home
 
 
 def test_killed_while_homebox_holds_the_second_item(fake):
     home = make_home(fake)
-    env = {"ACTL_HOME": str(home), "PATH": os.environ["PATH"]}
+    env = {"ORBERAD_HOME": str(home), "PATH": os.environ["PATH"]}
     with ServerProcess(env=env) as server:
         web = Served(server, home)
         bid = web.named("Tin reel", "Paper clips", "Red hook")

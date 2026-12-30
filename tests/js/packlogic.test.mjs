@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as L from '../../src/actl_homebox_pack/static/packlogic.js';
+import * as L from '../../src/orberad_homebox_pack/static/packlogic.js';
 
 const uuid = (n) => '9a9a9a9a-0000-4000-8000-' + String(n).padStart(12, '0');
 const item = (key, extra = {}) => ({

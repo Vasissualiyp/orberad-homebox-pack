@@ -17,11 +17,11 @@ from pathlib import Path
 import pytest
 
 import drawn
-from actl_homebox_pack import config, jobs, models, photos, store, undo, writing
-from actl_homebox_pack.cli import Command
-from actl_homebox_pack.limits import PackError
-from actl_homebox_pack.service import PackClient
 from fake_homebox import LOC
+from orberad_homebox_pack import config, jobs, models, photos, store, undo, writing
+from orberad_homebox_pack.cli import Command
+from orberad_homebox_pack.limits import PackError
+from orberad_homebox_pack.service import PackClient
 from world import add_photo, make_batch, named_batch, write
 
 SECRETS = (b"Exif", drawn.GPS_MARK, b"xmpmeta", b"a private comment", b"trailing-bytes")
@@ -39,7 +39,7 @@ def test_a4_no_command_and_no_method_writes(ctx, hb, monkeypatch, capsys):
     monkeypatch.setattr(writing, "commit", never)
     monkeypatch.setattr(writing, "_run_commit", never)
     monkeypatch.setattr(undo, "undo", never)
-    for name in [n for n in os.environ if n.startswith(("CLAUDE", "CODEX", "ACTL_AGENT"))]:
+    for name in [n for n in os.environ if n.startswith(("CLAUDE", "CODEX", "ORBERAD_AGENT"))]:
         monkeypatch.delenv(name)  # to anything that asks, this is now a person
     client = PackClient(ctx)
     booted = types.SimpleNamespace(
@@ -74,7 +74,7 @@ def test_a4_no_command_and_no_method_writes(ctx, hb, monkeypatch, capsys):
 
 
 def test_a4_no_tool_for_agents():
-    from actl_homebox_pack import Plugin
+    from orberad_homebox_pack import Plugin
 
     points: list = []
     api = types.SimpleNamespace(

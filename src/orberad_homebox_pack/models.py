@@ -8,9 +8,9 @@ from __future__ import annotations
 import http.client
 import json
 
-from actl_homebox_pack import nethttp, providers
-from actl_homebox_pack.answers import ANSWER_MAX, parse_answer
-from actl_homebox_pack.prompts import (
+from orberad_homebox_pack import nethttp, providers
+from orberad_homebox_pack.answers import ANSWER_MAX, parse_answer
+from orberad_homebox_pack.prompts import (
     SCHEMA,
     VISION_SCHEMA,
     build_messages,

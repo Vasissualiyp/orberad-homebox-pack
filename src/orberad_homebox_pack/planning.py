@@ -7,9 +7,9 @@ import copy
 import hashlib
 import json
 
-from actl_homebox_pack.hbwrite import Writer
-from actl_homebox_pack.limits import TAGS_PER_ITEM
-from actl_homebox_pack.store import load
+from orberad_homebox_pack.hbwrite import Writer
+from orberad_homebox_pack.limits import TAGS_PER_ITEM
+from orberad_homebox_pack.store import load
 
 
 def digest_of(kind: str, body) -> str:

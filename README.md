@@ -1,6 +1,6 @@
-# actl-homebox-pack
+# orberad-homebox-pack
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core) that packs things into
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad) that packs things into
 [Homebox](https://homebox.software) by photo.
 
 ![A batch: the items of a box, their photos and the fields of one item](docs/screenshots/batch.png)
@@ -12,53 +12,53 @@ will be written, and press Write. If it was wrong, undo it.
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
-- The plugin [homebox](https://github.com/Vasissualiyp/actl-homebox), set up with your Homebox.
-- Optional: the plugin [voice](https://github.com/Vasissualiyp/actl-voice), for a microphone beside the note of an item.
+- Orberad 1.13 or newer (below 2).
+- The plugin [homebox](https://github.com/Vasissualiyp/orberad-homebox), set up with your Homebox.
+- Optional: the plugin [voice](https://github.com/Vasissualiyp/orberad-voice), for a microphone beside the note of an item.
 - Optional: a picture model and a text model (see [Models](#models)). Without them everything works by hand.
 
 No third-party Python packages are needed.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add homebox, then this plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-homebox
-   actl plugin add https://github.com/Vasissualiyp/actl-homebox-pack
+   orberad plugin add https://github.com/Vasissualiyp/orberad-homebox
+   orberad plugin add https://github.com/Vasissualiyp/orberad-homebox-pack
    ```
 
-3. Set up homebox in `~/.config/agentctl-core/config.toml`
-   ([how](https://github.com/Vasissualiyp/actl-homebox#install)). This plugin needs no setting of its own:
+3. Set up homebox in `~/.config/orberad/config.toml`
+   ([how](https://github.com/Vasissualiyp/orberad-homebox#install)). This plugin needs no setting of its own:
 
    ```toml
    [plugins.homebox]
    url = "http://homebox.example.com:7745"
-   token_file = "~/.config/actl-homebox/credentials"
+   token_file = "~/.config/orberad-homebox/credentials"
    ```
 
-4. Run `actl web restart`.
+4. Run `orberad web restart`.
 5. Open **Pack** (under More), press **New batch** and choose a place.
 
-**From a checkout** instead of `actl plugin add`, name the directories in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directories in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-homebox", "/home/alice/src/actl-homebox-pack"]
+paths = ["/home/alice/src/orberad-homebox", "/home/alice/src/orberad-homebox-pack"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update homebox-pack
-actl plugin disable homebox-pack       # and: actl plugin enable homebox-pack
-actl plugin remove homebox-pack        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update homebox-pack
+orberad plugin disable homebox-pack       # and: orberad plugin enable homebox-pack
+orberad plugin remove homebox-pack        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -89,13 +89,13 @@ loses them, so it asks first.
 ### The command
 
 ```sh
-actl homebox-pack ls                   # the batches
-actl homebox-pack show BID             # one batch with its items
-actl homebox-pack plan BID             # what a write would do (dry run)
-actl homebox-pack undo-plan BID        # what an undo would delete (--item KEY, more than once)
-actl homebox-pack ledger [--batch BID] # what was written
-actl homebox-pack models               # which model servers are set up; nothing is sent
-actl homebox-pack gc                   # remove expired batches and old ledger rows
+orberad homebox-pack ls                   # the batches
+orberad homebox-pack show BID             # one batch with its items
+orberad homebox-pack plan BID             # what a write would do (dry run)
+orberad homebox-pack undo-plan BID        # what an undo would delete (--item KEY, more than once)
+orberad homebox-pack ledger [--batch BID] # what was written
+orberad homebox-pack models               # which model servers are set up; nothing is sent
+orberad homebox-pack gc                   # remove expired batches and old ledger rows
 ```
 
 Add `--json` for data. No command adds, edits, sends or writes: a command line cannot prove that a
@@ -202,9 +202,9 @@ The service has no method that writes, undoes, discards or sends to a model.
 
 ## Development
 
-In a clone, with a Python environment that has agentctl-core and its development tools
-(`pip install -e '../agentctl-core[dev]'`), and a clone of `actl-homebox` beside this one (or
-`ACTL_HOMEBOX` naming it). `actl-voice` beside it (or `ACTL_VOICE`) is used by one browser test.
+In a clone, with a Python environment that has Orberad and its development tools
+(`pip install -e '../orberad[dev]'`), and a clone of `orberad-homebox` beside this one (or
+`ORBERAD_HOMEBOX` naming it). `orberad-voice` beside it (or `ORBERAD_VOICE`) is used by one browser test.
 
 ```sh
 python -m pytest                        # everything, with a made-up Homebox and made-up models
@@ -212,13 +212,13 @@ node --test tests/js/*.test.mjs         # the JavaScript tests
 scripts/check lint                      # ruff, eslint, prettier (runs npm ci on first use)
 scripts/check fast                      # lint, Python tests, JavaScript tests
 scripts/check e2e                       # the browser tests
-ACTL_SHOTS=/tmp/shots scripts/check e2e # and keep screenshots
-actl plugin check .                     # with the plugin homebox installed
+ORBERAD_SHOTS=/tmp/shots scripts/check e2e # and keep screenshots
+orberad plugin check .                     # with the plugin homebox installed
 ```
 
 The browser tests need Playwright's Chromium (`playwright install chromium`). The tests run in a
 temporary home, so `PLAYWRIGHT_BROWSERS_PATH` must name the directory that holds the browsers.
-Without them the browser tests are skipped, and without `actl-homebox` the tests that need it are.
+Without them the browser tests are skipped, and without `orberad-homebox` the tests that need it are.
 `PYTHON` names another interpreter for `scripts/check`.
 
 ## Licence

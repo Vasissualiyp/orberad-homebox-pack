@@ -8,10 +8,10 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlencode
 
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
 
-class ClientError(ActlError):
+class ClientError(OrberadError):
     def __init__(self, code: str, message: str, **extra) -> None:
         super().__init__(message)
         self.code, self.message, self.extra = code, message, extra

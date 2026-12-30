@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import Page, expect
 
 from served import served
@@ -19,8 +19,8 @@ APP = "app/x/homebox-pack"
 NO_BROWSER = (
     "no Chromium starts: PLAYWRIGHT_BROWSERS_PATH must name the directory of Playwright's browsers"
 )
-# read at import: core's isolation clears ACTL_* for each test
-_SHOTS = os.environ.get("ACTL_SHOTS")
+# read at import: core's isolation clears ORBERAD_* for each test
+_SHOTS = os.environ.get("ORBERAD_SHOTS")
 SHOTS = Path(_SHOTS).resolve() if _SHOTS else None
 
 _DRAW = """([hue, shape]) => {

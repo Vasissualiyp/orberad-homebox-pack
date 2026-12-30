@@ -7,8 +7,8 @@ import json
 import pytest
 
 import drawn
-from actl_homebox_pack import providers
-from actl_homebox_pack.config import Endpoint
+from orberad_homebox_pack import providers
+from orberad_homebox_pack.config import Endpoint
 
 MESSAGES = [{"role": "system", "content": "be brief"}, {"role": "user", "content": "{}"}]
 

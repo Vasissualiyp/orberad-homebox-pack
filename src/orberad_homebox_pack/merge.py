@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 
-from actl_homebox_pack.limits import (
+from orberad_homebox_pack.limits import (
     CTRL_RE,
     DESC_MAX,
     NAME_MAX,

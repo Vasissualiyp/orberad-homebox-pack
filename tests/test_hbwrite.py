@@ -6,12 +6,13 @@ import re
 from pathlib import Path
 
 import pytest
-from agentctl_core.kernel.errors import ActlError
+from orberad.kernel.errors import OrberadError
 
 import drawn
-from actl_homebox_pack import hbwrite
-from actl_homebox_pack.hbwrite import Writer
-from actl_homebox_pack.limits import (
+from fake_homebox import ITEM, LOC, TAG
+from orberad_homebox_pack import hbwrite
+from orberad_homebox_pack.hbwrite import Writer
+from orberad_homebox_pack.limits import (
     DESC_MAX,
     NAME_MAX,
     PHOTO_MAX,
@@ -19,7 +20,6 @@ from actl_homebox_pack.limits import (
     TAGS_PER_ITEM,
     PackError,
 )
-from fake_homebox import ITEM, LOC, TAG
 from world import uid
 
 LOFT = LOC["Crate Seven"]
@@ -154,7 +154,7 @@ def test_delete_item(ctx, hb):
     iid = writer.create_item("Handbell", "", 1, LOFT, [])
     assert writer.delete_item(iid) is None
     assert iid not in hb.items and hb.deleted == [iid]
-    with pytest.raises(ActlError) as ei:
+    with pytest.raises(OrberadError) as ei:
         writer.delete_item(iid)
     assert hbwrite.upstream_status(ei.value) == 404 and hbwrite.refused(ei.value)
     for wrong in ("bad", None, iid[:-2] + "zz"):
@@ -166,7 +166,7 @@ def test_delete_item(ctx, hb):
 def test_two_lost_connections_in_a_row_give_up_and_forget(ctx, hb):
     writer = Writer(ctx)
     hb.fail_next("POST", "/items", "cut_before")
-    with pytest.raises(ActlError) as ei:
+    with pytest.raises(OrberadError) as ei:
         writer.create_item("Clip", "", 1, LOFT, [])
     assert str(ei.value) == "homebox unreachable" and not hbwrite.refused(ei.value)
     assert writer.failures == 1 and not writer.gave_up and ctx.homebox.forgotten == 1
@@ -176,9 +176,9 @@ def test_two_lost_connections_in_a_row_give_up_and_forget(ctx, hb):
     assert writer.failures == 0  # a write that worked starts the count again
     hb.fail_next("POST", "/items", "cut_after")
     hb.fail_next("GET", "/tags", "500")
-    with pytest.raises(ActlError):
+    with pytest.raises(OrberadError):
         writer.create_item("Second clip", "", 1, LOFT, [])
-    with pytest.raises(ActlError):
+    with pytest.raises(OrberadError):
         writer.list_tags(force=True)
     assert writer.gave_up
     assert [i["name"] for i in hb.items.values() if "clip" in i["name"]] == ["Second clip"]
@@ -187,7 +187,7 @@ def test_two_lost_connections_in_a_row_give_up_and_forget(ctx, hb):
 def test_a_refusal_is_not_a_lost_connection(ctx, hb):
     writer = Writer(ctx)
     hb.fail_next("POST", "/items", "400")
-    with pytest.raises(ActlError) as ei:
+    with pytest.raises(OrberadError) as ei:
         writer.create_item("Clip", "", 1, LOFT, [])
     assert hbwrite.refused(ei.value) and writer.failures == 0
     assert str(ei.value) == "homebox answered 400"
@@ -276,7 +276,7 @@ def test_the_package_never_changes_an_existing_item():
 
 def test_the_real_homebox_client_is_enough(ctx, fake, homebox_tree, tmp_path):
     """The same calls through `homebox.client` of the plugin homebox."""
-    from actl_homebox.client import HomeboxClient
+    from orberad_homebox.client import HomeboxClient
 
     token = fake.write_token(tmp_path / "token")
     ctx.homebox = HomeboxClient(
@@ -290,7 +290,7 @@ def test_the_real_homebox_client_is_enough(ctx, fake, homebox_tree, tmp_path):
     assert writer.item_state(iid)["name"] == "Steel clip"
     assert writer.same_name(writer.container("location", LOFT), "Steel clip") == [iid]
     fake.fail_next("POST", "/items", "400")
-    with pytest.raises(ActlError) as ei:
+    with pytest.raises(OrberadError) as ei:
         writer.create_item("Other clip", "", 1, LOFT, [])
     assert hbwrite.refused(ei.value)
     writer.delete_item(iid)

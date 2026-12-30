@@ -1,4 +1,4 @@
-# actl-homebox-pack: models
+# orberad-homebox-pack: models
 
 Two servers, set up separately, in `config.toml` only. One can be on this computer and the other
 outside, and either can be left out. There is no default model: name one.
@@ -28,7 +28,7 @@ Your own OpenAI-compatible server:
 vision_provider = "custom"
 vision_url = "https://models.example.com/v1"
 vision_model = "YOUR-PICTURE-MODEL"
-vision_key_file = "/home/alice/.config/actl-homebox-pack/key"
+vision_key_file = "/home/alice/.config/orberad-homebox-pack/key"
 ```
 
 A provider:
@@ -37,7 +37,7 @@ A provider:
 [plugins.homebox-pack]
 text_provider = "openai"
 text_model = "YOUR-TEXT-MODEL"
-text_key_file = "/home/alice/.config/actl-homebox-pack/key"
+text_key_file = "/home/alice/.config/orberad-homebox-pack/key"
 ```
 
 The key file holds the key on one line, is named with its full path (no `~`), and must be readable by

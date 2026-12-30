@@ -92,7 +92,7 @@ def test_after_a_restart_with_another_server_nothing_is_sent_unseen(chromium, fa
         bid = pack.web.named("USB adapter")
         pack.web.op(bid, op="ramble", key="i1", text="has a dent", mode="replace")
         pack.open_batch(bid)
-        expect(pack.get("pack-fill-where")).to_contain_text("the computer that runs agentctl")
+        expect(pack.get("pack-fill-where")).to_contain_text("the computer that runs Orberad")
         pack.watch.allow("status of 409")
 
         def as_if_elsewhere(route):

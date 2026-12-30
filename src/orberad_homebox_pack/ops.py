@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from actl_homebox_pack.batches import view
-from actl_homebox_pack.limits import (
+from orberad_homebox_pack.batches import view
+from orberad_homebox_pack.limits import (
     _OP_FIELDS,
     CTRL_RE,
     DESC_MAX,
@@ -21,8 +21,8 @@ from actl_homebox_pack.limits import (
     PackError,
     bad,
 )
-from actl_homebox_pack.merge import _item_ramble, _item_vision, _quick_cls
-from actl_homebox_pack.store import (
+from orberad_homebox_pack.merge import _item_ramble, _item_vision, _quick_cls
+from orberad_homebox_pack.store import (
     _check_open,
     _find_item_index,
     _finish_partial,
@@ -362,7 +362,7 @@ def _auto_fill(ctx, b: dict, key: str) -> dict | None:
     it = _item_by_key(b, key)
     if not (b.get("auto_fill") and ctx.models.text is not None and _item_ramble(it).strip()):
         return None
-    from actl_homebox_pack import jobs_text
+    from orberad_homebox_pack import jobs_text
 
     try:
         return jobs_text.classify_item(ctx, b["id"], key)

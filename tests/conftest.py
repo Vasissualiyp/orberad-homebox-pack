@@ -2,7 +2,7 @@
 
 `homeguard` comes first: it leaves the real home at import and refuses every child process that
 has no temporary one. The other plugins that some tests need are found beside this clone, or where
-the environment says; this is read at import, because core's isolation clears `ACTL_*` for each
+the environment says; this is read at import, because core's isolation clears `ORBERAD_*` for each
 test.
 """
 
@@ -14,7 +14,7 @@ import homeguard
 TOOL_HOMES = {"CLAUDE_CONFIG_DIR": "claude", "CODEX_HOME": "codex"}
 _HOME = Path(os.environ["HOME"])  # homeguard's
 os.environ.update({name: str(_HOME / part) for name, part in TOOL_HOMES.items()})
-HOME_VARIABLES = ("HOME", "ACTL_HOME", *homeguard.XDG, *TOOL_HOMES)
+HOME_VARIABLES = ("HOME", "ORBERAD_HOME", *homeguard.XDG, *TOOL_HOMES)
 AT_IMPORT = {name: os.environ[name] for name in HOME_VARIABLES}
 
 import sys  # noqa: E402
@@ -31,15 +31,15 @@ def checkout(variable: str, name: str) -> Path | None:
     return found if (found / "plugin.toml").is_file() else None
 
 
-HOMEBOX = checkout("ACTL_HOMEBOX", "actl-homebox")
-VOICE = checkout("ACTL_VOICE", "actl-voice")
-NEEDS_HOMEBOX = "clone actl-homebox beside this clone, or set ACTL_HOMEBOX"
-NEEDS_VOICE = "clone actl-voice beside this clone, or set ACTL_VOICE"
+HOMEBOX = checkout("ORBERAD_HOMEBOX", "orberad-homebox")
+VOICE = checkout("ORBERAD_VOICE", "orberad-voice")
+NEEDS_HOMEBOX = "clone orberad-homebox beside this clone, or set ORBERAD_HOMEBOX"
+NEEDS_VOICE = "clone orberad-voice beside this clone, or set ORBERAD_VOICE"
 for tree in (HOMEBOX, VOICE):
     if tree:
         sys.path.append(str(tree / "src"))
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 
 def need_homebox() -> Path:
@@ -55,7 +55,7 @@ def homebox_tree() -> Path:
 
 @pytest.fixture(autouse=True)
 def own_home(isolated, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
-    """Core's isolation gives HOME, ACTL_HOME and the XDG roots; the tools' homes beside them."""
+    """Core's isolation gives HOME, ORBERAD_HOME and the XDG roots; the tools' homes beside them."""
     for name, part in TOOL_HOMES.items():
         monkeypatch.setenv(name, str(tmp_path / "env" / part))
     return {name: os.environ[name] for name in HOME_VARIABLES}
@@ -113,8 +113,8 @@ def text():
 @pytest.fixture
 def brains(ctx, hb, vision, text):
     """A context with both fake models, the fake Homebox and queues that the test runs."""
-    from actl_homebox_pack import jobs
-    from actl_homebox_pack.config import Endpoint, ModelConfig
+    from orberad_homebox_pack import jobs
+    from orberad_homebox_pack.config import Endpoint, ModelConfig
 
     ctx.models = ModelConfig(
         vision=Endpoint(vision.base, "seer", None, 10, "custom"),

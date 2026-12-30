@@ -8,7 +8,7 @@ from pathlib import Path
 
 from served import CLICK, make_home, served
 
-SOURCE = Path(__file__).resolve().parent.parent / "src" / "actl_homebox_pack"
+SOURCE = Path(__file__).resolve().parent.parent / "src" / "orberad_homebox_pack"
 FORBIDDEN = ("Path.home", "expanduser", "expandvars", "getpwuid", "os.environ", "getenv")
 PROCESSES = ("subprocess", "os.system", "os.popen", "os.exec", "os.spawn")
 

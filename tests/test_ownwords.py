@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from actl_homebox_pack.ownwords import fallback as fb
+from orberad_homebox_pack.ownwords import fallback as fb
 
 
 def test_fallback_table():

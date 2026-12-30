@@ -7,8 +7,8 @@ import hashlib
 import pytest
 
 import drawn
-from actl_homebox_pack import photos, pictures, store
-from actl_homebox_pack.limits import PID_RE, THUMB_MAX, PackError
+from orberad_homebox_pack import photos, pictures, store
+from orberad_homebox_pack.limits import PID_RE, THUMB_MAX, PackError
 from world import add_photo, make_batch
 
 

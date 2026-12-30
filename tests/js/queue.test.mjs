@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createQueue, OFFLINE_MS } from '../../src/actl_homebox_pack/static/queue.js';
+import { createQueue, OFFLINE_MS } from '../../src/orberad_homebox_pack/static/queue.js';
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 

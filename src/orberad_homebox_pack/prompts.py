@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from actl_homebox_pack.limits import CTRL_RE
+from orberad_homebox_pack.limits import CTRL_RE
 
 RAMBLE_MAX = 4000
 TAGS_IN_MAX = 200

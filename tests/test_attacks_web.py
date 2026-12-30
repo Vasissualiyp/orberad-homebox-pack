@@ -7,7 +7,7 @@ import json
 import time
 
 import pytest
-from agentctl_core.testing.web import HttpSession
+from orberad.testing.web import HttpSession
 
 import drawn
 from fake_homebox import LOC
@@ -37,7 +37,7 @@ def web(fake, vision, text):
 
 def test_a1_every_route_asks_who_you_are(web):
     link = web.session.post("/api/pair", {"viewer": True, **CLICK}).json()["link"]
-    from agentctl_core.testing.web import pair
+    from orberad.testing.web import pair
 
     viewer = pair(web.url, link)
     stranger = HttpSession(web.url)
@@ -47,7 +47,7 @@ def test_a1_every_route_asks_who_you_are(web):
             assert session.get(f"{BASE}/{path}").status in (401, 403), path
         for path in posts:
             assert session.post(f"{BASE}/{path}", dict(CLICK)).status in (401, 403), path
-    no_token = {k: v for k, v in web.session.headers().items() if k != "x-actl-csrf"}
+    no_token = {k: v for k, v in web.session.headers().items() if k != "x-orberad-csrf"}
     no_token["content-type"] = "application/json"
     for path in posts:
         found = web.session.raw("POST", f"{BASE}/{path}", json.dumps(CLICK).encode(), no_token)
@@ -67,7 +67,7 @@ def refused(found, code: str) -> None:
 def test_a2_a_confirm_needs_its_own_plan(web):
     bid = web.named("Tin reel")
     refused(web.write(bid, "0" * 64), "not_shown")
-    from actl_homebox_pack.planning import digest_of
+    from orberad_homebox_pack.planning import digest_of
 
     shown = web.plan(bid)
     computed = {k: v for k, v in shown.items() if k not in ("digest", "notes")}

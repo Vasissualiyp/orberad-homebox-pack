@@ -38,7 +38,7 @@ def test_two_items_are_packed_written_and_undone(chromium, fake, vision, text):
 
         # the second item is filled by the picture model
         pack.get("pack-item-i2").click()
-        expect(pack.get("pack-describe-where")).to_contain_text("the computer that runs agentctl")
+        expect(pack.get("pack-describe-where")).to_contain_text("the computer that runs Orberad")
         pack.get("pack-ai").click()
         pack.wait(bid, lambda b: item(b, "i2")["name"] == "Monitor mounting bar")
         expect(pack.get("pack-name")).to_have_value("Monitor mounting bar")

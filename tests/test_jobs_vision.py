@@ -7,8 +7,8 @@ import threading
 
 import pytest
 
-from actl_homebox_pack import jobs, store
-from actl_homebox_pack.limits import PackError
+from orberad_homebox_pack import jobs, store
+from orberad_homebox_pack.limits import PackError
 from world import TAG_CABLES, add_photo, edit, make_batch, name_item, wait_for
 
 

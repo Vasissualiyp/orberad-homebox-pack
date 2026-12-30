@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from actl_homebox_pack import config, providers
+from orberad_homebox_pack import config, providers
 
 SIDES = {
     "vision": ("Picture model", "Photos and your tag names", "No picture model: nothing is sent."),

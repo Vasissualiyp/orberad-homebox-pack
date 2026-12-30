@@ -7,8 +7,8 @@ import struct
 import pytest
 
 import drawn
-from actl_homebox_pack import pictures
-from actl_homebox_pack.limits import PackError
+from orberad_homebox_pack import pictures
+from orberad_homebox_pack.limits import PackError
 
 
 def test_a_jpeg_keeps_its_picture_and_loses_everything_else():

@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from typing import Any
 
 # read on phones and other computers too: "this computer" would name the wrong one there
-HERE = "the computer that runs agentctl"
+HERE = "the computer that runs Orberad"
 NEARBY = "your own network"
 OPTIONS = {"temperature": 0.2, "num_ctx": 4096, "num_predict": 400}
 PICTURE_CTX = 8192

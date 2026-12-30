@@ -14,7 +14,7 @@ pytestmark = pytest.mark.e2e
 def test_dictation_goes_into_the_note(fake):
     if VOICE is None:
         pytest.skip(NEEDS_VOICE)
-    from actl_voice.testing import FakeSpeechServer
+    from orberad_voice.testing import FakeSpeechServer
 
     with FakeSpeechServer() as speech, sync_playwright() as driver:
         chromium = launch(

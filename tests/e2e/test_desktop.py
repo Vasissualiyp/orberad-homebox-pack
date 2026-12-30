@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 import pytest
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import expect
 
 from browsing import app_page, item, pictures

@@ -7,8 +7,8 @@ import threading
 
 import pytest
 
-from actl_homebox_pack import batches, jobs, jobs_text, store
-from actl_homebox_pack.limits import PackError
+from orberad_homebox_pack import batches, jobs, jobs_text, store
+from orberad_homebox_pack.limits import PackError
 from world import TAG_FELT, add_photo, edit, make_batch, name_item, target, uid, write
 
 NOTE = "nine felt doorstops for the support team"

@@ -10,7 +10,7 @@ from __future__ import annotations
 import struct
 import zlib
 
-from actl_homebox_pack.limits import bad
+from orberad_homebox_pack.limits import bad
 
 _SOF_MARKERS = {
     0xC0,

@@ -1,4 +1,4 @@
-# actl-homebox-pack for other plugins
+# orberad-homebox-pack for other plugins
 
 Require `homebox-pack` in your manifest and take `services.require("homebox-pack.client", ">=1,<2")`.
 
