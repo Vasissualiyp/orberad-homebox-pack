@@ -1,0 +1,35 @@
+manifest = 1
+id = "homebox-pack"
+name = "Homebox packing"
+version = "0.1.0"
+description = "Pack boxes by photo: a plan you check, written to Homebox only after you confirm, with undo."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+homebox = ">=0.1,<1"
+
+[optional]
+voice = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[uses]
+network = [
+  "your Homebox, through the homebox plugin: items, tags and photos are created after you confirm",
+  "your Homebox: items that this plugin created are deleted when you undo",
+  "the picture model and the text model you set up, if any",
+]
+files = [
+  "photos, batches and a list of what was written under <state>/plugins/homebox-pack/ (only you can read them)",
+  "the key files named in the settings",
+]
+programs = []
+
+[entry]
+python = "actl_homebox_pack:contributor"

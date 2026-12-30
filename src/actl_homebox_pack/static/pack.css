@@ -1,0 +1,540 @@
+/* The page "Pack": a phone in one hand in front of a box comes first. */
+.pk-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+.pk-page .pk-content,
+.pk-page .pk-batch,
+.pk-page .pk-home {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+.pk-page h2,
+.pk-page h3,
+.pk-page p,
+.pk-page ul,
+.pk-page ol {
+  margin: 0;
+}
+
+.pk-page h2 {
+  font-size: var(--t-lg);
+}
+
+.pk-page h3 {
+  font-size: var(--t-lg);
+}
+
+.pk-page .btn {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pk-page .pk-content .pk-home {
+  width: 100%;
+  max-width: 720px;
+  align-self: center;
+}
+
+.pk-page .pk-home > .btn.quiet {
+  align-self: flex-start;
+}
+
+.pk-page .pk-wide {
+  width: 100%;
+}
+
+.pk-page .pk-muted,
+.pk-page .pk-where,
+.pk-page .pk-queue {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.pk-page .pk-queue:empty {
+  display: none;
+}
+
+.pk-page .pk-queue[data-testid='pack-offline'],
+.pk-page .pk-alert {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-sm);
+  color: var(--text);
+  background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+.pk-page .pk-notes:empty,
+.pk-page .pk-right > div:empty,
+.pk-page .pk-review > div:empty {
+  display: none;
+}
+
+.pk-page .pk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-self: stretch;
+}
+
+.pk-page .pk-head,
+.pk-page .pk-notes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.pk-page .pk-actions,
+.pk-page .pk-describe,
+.pk-page .pk-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.pk-page .pk-list,
+.pk-page .pk-items,
+.pk-page .pk-added-list,
+.pk-page .pk-plan-list {
+  padding: 0;
+  list-style: none;
+}
+
+.pk-page .pk-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.pk-page .pk-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pk-page .pk-place {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.pk-page .pk-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+/* no box of its own: an empty one would push the editor down */
+.pk-page .pk-review {
+  display: contents;
+}
+
+.pk-page .pk-cols,
+.pk-page .pk-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+/* a phone: the items are a strip, the open one is below */
+.pk-page .pk-items {
+  display: flex;
+  gap: var(--s2);
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.pk-page .pk-items li {
+  flex: none;
+  width: 112px;
+}
+
+.pk-page .pk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pk-page .pk-card.cur {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.pk-page .pk-card.skip img,
+.pk-page .pk-card.skip .pk-card-name {
+  opacity: 0.45;
+}
+
+.pk-page .pk-card img,
+.pk-page .pk-nophoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  border-radius: var(--r-sm);
+  object-fit: cover;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.pk-page .pk-card-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--t-sm);
+  text-align: center;
+}
+
+.pk-page .pk-edit,
+.pk-page .pk-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.pk-page .pk-edit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.pk-page .pk-photos,
+.pk-page .pk-plan-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.pk-page .pk-photo {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.pk-page .pk-photo.small {
+  width: 64px;
+  height: 64px;
+  cursor: default;
+}
+
+.pk-page .pk-photo.primary {
+  border-color: var(--accent);
+}
+
+.pk-page .pk-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pk-page .pk-primary-mark {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.pk-page .pk-star {
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: 0 3px;
+  border-bottom-right-radius: var(--r-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--t-xs);
+  line-height: 1.4;
+}
+
+.pk-page .pk-describe:empty,
+.pk-page .pk-note-actions:empty {
+  display: none;
+}
+
+.pk-page .pk-fields {
+  display: grid;
+  gap: var(--s2);
+}
+
+.pk-page .pk-field,
+.pk-page .pk-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.pk-page .pk-field label,
+.pk-page .pk-label {
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.pk-page .pk-field input {
+  min-height: 44px;
+}
+
+.pk-page .pk-field-quantity input {
+  max-width: 120px;
+}
+
+.pk-page textarea {
+  padding: var(--s2) var(--s3);
+  resize: vertical;
+}
+
+.pk-page .pk-note-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.pk-page .pk-note-row textarea {
+  flex: 1;
+  min-width: 0;
+}
+
+.pk-page .pk-mic:empty {
+  display: none;
+}
+
+.pk-page .pk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.pk-page .pk-chip {
+  border-radius: var(--r-full);
+}
+
+.pk-page .pk-chip.kind-new {
+  border-style: dashed;
+}
+
+.pk-page .pk-chip.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  font-weight: 600;
+}
+
+.pk-page .pk-chip.on::before {
+  content: '✓';
+}
+
+.pk-page .pk-pages {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--muted);
+}
+
+.pk-page .pk-plan-list,
+.pk-page .pk-added-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.pk-page .pk-plan-item {
+  padding-top: var(--s2);
+  border-top: 1px solid var(--border);
+}
+
+.pk-page .pk-plan-desc {
+  white-space: pre-wrap;
+}
+
+.pk-page .pk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: var(--s1) 0;
+}
+
+.pk-page .pk-tag {
+  padding: 0 var(--s2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--r-full);
+  font-size: var(--t-sm);
+}
+
+.pk-page .pk-tag.new {
+  border-style: dashed;
+}
+
+.pk-page .pk-added-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.pk-page .pk-added-list li.bad > span:first-child {
+  color: var(--danger);
+}
+
+.pk-page .btn.armed {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 2px var(--danger);
+  font-weight: 700;
+}
+
+/* the bar stays at the bottom of the window while the page scrolls under it */
+.pk-page .pk-bar {
+  position: sticky;
+  z-index: 2;
+  bottom: calc(-1 * var(--s4));
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s2);
+  margin: auto calc(-1 * var(--s4)) calc(-1 * var(--s4));
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.pk-page .pk-bar .btn {
+  min-height: 56px;
+  padding: 0 var(--s1);
+  white-space: nowrap;
+  font-size: var(--t-md);
+}
+
+.pk-page .pk-bar .pk-main {
+  grid-row: span 2;
+  font-size: var(--t-lg);
+}
+
+.pk-page .pk-bar [data-testid='pack-gallery-btn'] {
+  grid-column: 2 / -1;
+  min-height: 44px;
+}
+
+.pk-page .pk-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pk-page .pk-camera {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2);
+  background: var(--bg);
+}
+
+.pk-page .pk-camera video {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #000;
+  object-fit: contain;
+}
+
+.pk-page .pk-camera-label {
+  text-align: center;
+}
+
+.pk-page .pk-camera-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: var(--s2);
+}
+
+.pk-page .pk-camera-bar .btn {
+  min-height: 64px;
+}
+
+.pk-page .pk-live .pk-actions .pk-main {
+  width: 100%;
+  min-height: 72px;
+  font-size: var(--t-lg);
+}
+
+@media (min-width: 900px) {
+  .pk-page .pk-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .pk-page .pk-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+
+  .pk-page .pk-items li {
+    width: auto;
+  }
+
+  .pk-page .pk-bar {
+    display: flex;
+    justify-content: center;
+  }
+
+  .pk-page .pk-bar .btn {
+    min-width: 160px;
+  }
+}
